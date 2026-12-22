@@ -212,7 +212,6 @@ namespace Lupinechecker.Menu
             lines.Add($"Platform: {player.Platform}");
             lines.Add($"FPS: {FpsText(player)}");
             lines.Add($"Color: {player.ColorCode}");
-            lines.Add($"ID: {player.Id}");
 
             Begin(canvas, player.Name);
             canvas.Text(MenuLayout.Text(3), string.Join("\n", lines));
