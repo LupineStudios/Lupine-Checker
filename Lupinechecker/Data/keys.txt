@@ -1,0 +1,195 @@
+# Lupinechecker key database:  category|property key|display name
+# Categories: vanilla (set by the game itself), mod (known, not a cheat), cheat.
+# Keys are matched case-insensitively, as whole keys. *text* matches any key containing the text.
+
+vanilla|didTutorial|
+vanilla|giftDeploy|
+vanilla|mothershipId|
+vanilla|platform|
+vanilla|gtfcExpirationTime|
+vanilla|isRedTeam|
+
+cheat|*so weird for making a mod checker*|Malachi Menu
+cheat|*stupidmenu*|ii's Stupid Menu
+cheat|*wyndigo*|Wyndigo
+cheat|1y u lookin in here weirdo|Malachi Menu
+cheat|6p72ly3j85pau2g9mda6ib8px|CCMV2
+cheat|asteroidlite|ASTEROID LITE
+cheat|atlas|ATLAS
+cheat|AtlasNetworkedConsent|Atlas
+cheat|blehuser|BLEHMENU
+cheat|chud menu|CHUD
+cheat|cokecosmetics|Coke Cosmetx
+cheat|control|CONTROL
+cheat|controlfree|CONTROL FREE
+cheat|cronos|CRONOS
+cheat|CurrentEmote|Vortex Emotes
+cheat|dark|DARK
+cheat|eeeeeeee|METADATA MOD
+cheat|elixir|ELIXIR
+cheat|ElixirMenu|Elixir
+cheat|elux|ELUX
+cheat|elysorpaid|ELYSOR PAID
+cheat|emotewheel|EMOTEWHEEL
+cheat|envision build transform flourish|ENVISION
+cheat|euphoric|EUPHORIC
+cheat|evewatch|EVEWATCH
+cheat|evicteduser|EVICTED
+cheat|Explicit|Explicit Menu
+cheat|eyerock reborn|EYEROCK REBORN
+cheat|Femboy Client|Femboy Client
+cheat|flux|FLUX
+cheat|fysmenu|FYSMENU
+cheat|genesis|GENESIS
+cheat|ghosteliteuser|GHOSTELITE
+cheat|hidden menu|HIDDEN
+cheat|https://chqser.lol/|CHQSER
+cheat|i like cheese|REC ROOM CHEAT
+cheat|iistupid|ii's Stupid Menu
+cheat|iiStupidMenu|iis Stupid Menu
+cheat|Lexi's WalkSimulator|Lexi's Walksim
+cheat|lolmenu|LOL
+cheat|lozarosmod|LOZAROS
+cheat|lunar and oatmeal are sigma|METADATA CUSTOM OS
+cheat|mistuser|MIST/SPECTRAL
+cheat|modmenu|TRANZIC
+cheat|nexussize|PRIME
+cheat|oblivion|OBLIVION
+cheat|oblivionuser|OBLIVION
+cheat|obsidianmc|OBSIDIAN.LOL
+cheat|orbit|ORBIT
+cheat|phantom|PHANTOM
+cheat|r3_menu|R3
+cheat|renwo|RENWO
+cheat|seralyth networkmenu|SERALYTH REMAKE
+cheat|serum|SERUM
+cheat|ShizukuModMenu|Shizuku Menu
+cheat|silliness|SILLINESS
+cheat|skidded menu|SKIDDED MENU
+cheat|slientcc|SLIENTCC
+cheat|stick|VORTEX EMOTES
+cheat|Track Track Track Sahur|Track Track Track Sahur Tracker
+cheat|untitled|UNTITLED
+cheat|UsingGalacticMenu|Galactic Menu
+cheat|vantamenu|VANTA
+cheat|Violet On Top|Violet
+cheat|violetfreeuser|VIOLET FREE
+cheat|violetpaiduser|VIOLET PAID
+cheat|vivid|VIVID
+cheat|void|VOID
+cheat|void_menu_open|VOID
+cheat|xyferuser|XYFER
+cheat|y u lookin in here wei|Malachi
+cheat|y u lookin in here weirdo|Malachi Menu
+cheat|ZlothYDances|ZlothY Dances
+cheat|ØƦƁƖƬ|Orbit (Weeb)
+mod|aweawe|RecRoomRig
+mod|bananaos|BananaOS
+mod|bananaphone|BananaPhone
+mod|barkversion|Bark
+mod|bingusnametags++|BingusNametags++
+mod|blueyyy|BlueyyyWASD
+mod|body estimation|FullBodyEstimation
+mod|body tracking|FullBodyTracking
+mod|boy do i love information|BoyDoILoveInfomation
+mod|boydoiloveinformation public|BoyDoILoveInfomation-Public
+mod|carname|GorillaVehicles
+mod|cats|CATS
+mod|cats updated|CATS-updated
+mod|ccolor|Index
+mod|chainedtogether|ChainedTogether
+mod|chainedtogetheractive|ChainedTogetherActive
+mod|cheese is gouda|WhoIsThatMonke
+mod|cody likes burritos|ShutUpMonkes
+mod|colour|CustomCosmetics
+mod|competitiveplusplus|Competitive++
+mod|CSVersion|Custom Skin
+mod|currentsong|Media display
+mod|custom property setter|CustomPropertySetter
+mod|CustomMaterial|Custom Cosmetics
+mod|customskin|GorillaCustomSkin
+mod|deetags|PepsiDeeTags
+mod|dingus|NetworkedMaxwell
+mod|disconnect mod|DisconnectMod
+mod|dogs|DOGS
+mod|dogs mod menu (this shit is legal, mkay?)|DOGSButBad
+mod|drowsiiigorillainfoboard|InfoBoard
+mod|drowsiiiheadmodfications|HeadModifications
+mod|dtaoi|DamnThatsALotOfInformation
+mod|dtasloi|DamnThatsAShitLoadOfInformation
+mod|fallmonke_prop|FallMonke
+mod|FN_Vertex|Fancy Nametags
+mod|fps-nametags for zlothy|ZlothyNametags
+mod|freakcam|CameraMod
+mod|fusioned|Fusioned
+mod|fys cool magic mod|MagicMod
+mod|fys epic face tracking shit mod|Face tracking
+mod|gc|GorillaCraft
+mod|gfaces|GorillaFaces
+mod|github.com/arielthemonke/GorillaCraftAutoBuilder|GCraft Auto Builder
+mod|github.com/maroon-shadow/SimpleBoards|Simple Boards
+mod|github.com/zlothy29iq/gorillamediadisplay|GorillaMediaDisplay
+mod|github.com/zlothy29iq/monkeclick|MonkeClick
+mod|github.com/zlothy29iq/monkeclick-ci|MonkeClick-ComputerInterface
+mod|github.com/zlothy29iq/monkerealism|MonkeRealism
+mod|github.com/zlothy29iq/roomutils-iw|GorillaInfoWatchRoomUtils
+mod|github.com/zlothy29iq/toomuchinfo|TooMuchInfo
+mod|github.com/zlothy29iq/zloth-recroomrig|RecRoomRig
+mod|goofywalkversion|GoofyWalk
+mod|Gorilla Track 2.3.0|GTrack
+mod|gorilla track 2.3.1|gorilla track 2.3.1
+mod|gorilla track packed|GorillaTrackPacked
+mod|gorillachatbox|GorillaChatBox
+mod|gorillacinema|GorillaCinema
+mod|gorillacosmetics::material|GorillaCosmetics
+mod|gorillanametags|GorillaNametags
+mod|gorillaplayeriddisplay|GorillaPlayerIDDisplay
+mod|gorillashirts|GorillaShirts!
+mod|gorillashirtsfeb26|GorillaShirts
+mod|gorillashop|GorillaShop
+mod|gorillastats|GorillaStats
+mod|gorillatorsoestimator|GorillaTorsoEstimator
+mod|gorillawatch|GorillaWatch
+mod|gp|GorillaPad
+mod|gphysversion|GPhys
+mod|gpronouns|GorillaPronouns
+mod|grateversion|Grate
+mod|Graze Heath System|Health System
+mod|GS|Old GShirts
+mod|gtrials|GorillaTrials
+mod|hansolo1000falcon, stop reading my custom props|ArielCamera
+mod|haslegmod|Leg mod
+mod|hp_left|HoldablePad
+mod|https://github.com/arielthemonke/gorillacraftautobuilder|GorillaCraftAutoBuilder
+mod|ic|Input Camera
+mod|imposter|GorillaAmongUs
+mod|infowatch|GorillaInfoWatch
+mod|infowatchversion|GorillaInfoWatch!
+mod|isusingmeta|MetaReportMenu
+mod|kingbingus.oculusreportmenu|OculusReportMenu
+mod|made by biotest05 :3|DOGS
+mod|mediapad|MediaPad
+mod|monkecosmetics::material|MonkeCosmetics
+mod|monkehavocversion|MonkeHavoc
+mod|monkephone|MonkePhone
+mod|msp|MonkeSmartPhone
+mod|nametagsplusplus|Nametags++
+mod|odcam|Orion Drift Camera
+mod|pcneckmovement|PCNeckMovement
+mod|pineappleterminal|PineappleTerminal
+mod|ping|VaelChecker
+mod|pmversion|PlayerModel
+mod|profilepictures|ProfilePictures
+mod|sentinel|Sentinel (mod checker)
+mod|shinygorilla|ShinyUtils
+mod|ShirtProperties|GShirts Old
+mod|simpleboardsversion|SimpleBoards
+mod|spankyui|SpankyUI
+mod|spectapeversion|Spectape
+mod|spoofer by pulse|Spoofer
+mod|tictactoe|TicTacToe
+mod|using gorilladrift|GorillaDrift
+mod|usinggphys|GPhys
+mod|walksimulator|WalkSimulator
+mod|WhoIsThatMonke|WhoIsThatMonke Recode
+mod|whoisthatmonke version|WhoIsThatMonke
