@@ -8,7 +8,7 @@ Functionality First. The best experience we can provide.
 
 ## Overview
 
-Lupine Checker focuses on Functionality and reliablity above all else.  
+Lupine Checker focuses on Functionality and reliability above all else.  
 The goal is to provide a simple and easy to use mod checker without visual noise.
 
 ---
@@ -19,7 +19,7 @@ The goal is to provide a simple and easy to use mod checker without visual noise
 - Basic customization
 - Simple and easy to use menu
 - Simple notifications
-- Spotify intigration
+- Spotify integration
 
 ---
 
