@@ -46,5 +46,7 @@ The goal is to provide a simple and easy to use mod checker without visual noise
 
 This product is not affiliated with Another Axiom Inc. or its videogames Gorilla Tag and Orion Drift and is not endorsed or otherwise sponsored by Another Axiom. Portions of the materials contained herein are property of Another Axiom. ©2021 Another Axiom Inc.
 
+This mod was made using the help of AI
+
 Use mods responsibly and at your own risk.  
 You are responsible for any consequences that may result from using this software.
