@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Lupinechecker
 {
-    [BepInPlugin(Guid, "Lupinechecker", "1.6.1")]
+    [BepInPlugin(Guid, "Lupinechecker", "1.1.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Guid = "lupinechecker";
