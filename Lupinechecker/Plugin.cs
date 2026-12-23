@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Lupinechecker
 {
-    [BepInPlugin(Guid, "Lupinechecker", "1.0.1")]
+    [BepInPlugin(Guid, "Lupinechecker", "1.6.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Guid = "lupinechecker";
@@ -159,12 +159,13 @@ namespace Lupinechecker
             if (tagger != null)
             {
                 _menu.Update(tagger);
-                _notificationView.Update(tagger, _notifications, Time.unscaledTime);
+                _notificationView.Update(tagger, _notifications, Time.unscaledTime, _menu.IsOpen && _settings.MenuOnRightHand);
             }
 
             GameObject? viewer = tagger != null ? tagger.mainCamera : null;
+            var style = new CardStyle(_settings.Theme, _settings.Effects, _settings.Tags);
             foreach (TrackedPlayer player in _players.Values)
-                player.UpdateTag(_settings.ShowTags, viewer != null ? viewer.transform : null, _settings.TagHeight, _settings.Font);
+                player.UpdateTag(_settings.ShowTags, viewer != null ? viewer.transform : null, _settings.TagHeight, _settings.Font, _settings.Tags, style);
         }
 
         private void OnDestroy()

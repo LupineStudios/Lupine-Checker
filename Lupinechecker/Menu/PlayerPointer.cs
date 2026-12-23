@@ -15,17 +15,18 @@ namespace Lupinechecker.Menu
 
         public TrackedPlayer? Target { get; private set; }
 
-        public TrackedPlayer? Update(GorillaTagger tagger, IEnumerable<TrackedPlayer> players, float angle, float scale, Theme theme)
+        public TrackedPlayer? Update(GorillaTagger tagger, bool fromLeftHand, IEnumerable<TrackedPlayer> players, float angle, float scale, Theme theme)
         {
             ControllerInputPoller input = ControllerInputPoller.instance;
-            if (input == null || tagger.rightHandTransform == null || input.rightControllerGripFloat < PressedAt)
+            Transform hand = fromLeftHand ? tagger.leftHandTransform : tagger.rightHandTransform;
+            if (input == null || hand == null || (fromLeftHand ? input.leftControllerGripFloat : input.rightControllerGripFloat) < PressedAt)
             {
                 Hide();
                 return null;
             }
 
-            Vector3 start = tagger.rightHandTransform.position;
-            Vector3 direction = tagger.rightHandTransform.rotation * Quaternion.Euler(angle, -10f, 0f) * Vector3.forward;
+            Vector3 start = hand.position;
+            Vector3 direction = hand.rotation * Quaternion.Euler(angle, fromLeftHand ? 10f : -10f, 0f) * Vector3.forward;
 
             TrackedPlayer? target = null;
             float nearest = float.MaxValue;
@@ -47,7 +48,7 @@ namespace Lupinechecker.Menu
             Draw(start, start + direction * (target != null ? nearest : BeamLength), Shapes.FromHex(target != null ? theme.Text : theme.Accent), scale);
             Target = target;
 
-            bool held = input.rightControllerIndexFloat >= PressedAt;
+            bool held = (fromLeftHand ? input.leftControllerIndexFloat : input.rightControllerIndexFloat) >= PressedAt;
             bool pulled = held && !_triggerHeld;
             _triggerHeld = held;
             return pulled ? target : null;

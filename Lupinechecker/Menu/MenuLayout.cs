@@ -13,6 +13,9 @@ namespace Lupinechecker.Menu
         public const float LogoX = -PanelWidth / 2f + 0.006f + LogoSize / 2f;
         public const float ContentWidth = PanelWidth - 0.03f;
 
+        public static readonly ButtonArea MainPanel = new ButtonArea(0f, 0f, PanelWidth, PanelHeight);
+        public static readonly ButtonArea SidePanel = new ButtonArea(SidePanelX, 0f, SidePanelWidth, PanelHeight);
+
         private const float ContentTop = 0.168f;
         private const float ContentHeight = 0.373f;
         private const float MaxRowPitch = 0.045f;
@@ -33,8 +36,13 @@ namespace Lupinechecker.Menu
 
         public static ButtonArea Option(int index) => Cell(index % 2, index / 2, 2, MaxRowPitch, ContentTop);
 
+        public static ButtonArea Third(int index) => Cell(index % 3, index / 3, 3, MaxRowPitch, ContentTop);
+
         public static ButtonArea Action(int row, int column) =>
             Cell(column, 0, 2, MaxRowPitch, ContentTop - ContentHeight + MaxRowPitch * (row + 1));
+
+        public static ButtonArea BottomThird(int column) =>
+            Cell(column, 0, 3, MaxRowPitch, ContentTop - ContentHeight + MaxRowPitch);
 
         public static ButtonArea Text(int buttonRows)
         {

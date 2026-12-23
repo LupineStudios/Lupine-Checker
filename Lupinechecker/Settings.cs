@@ -13,12 +13,19 @@ namespace Lupinechecker
         A
     }
 
+    internal enum MenuHand
+    {
+        Left,
+        Right
+    }
+
     internal sealed class Settings
     {
         private static readonly int[] MenuSizes = { 70, 85, 100, 115, 130, 150 };
         private static readonly int[] TextSizes = { 80, 90, 100, 110, 125, 140 };
         private static readonly int[] NotificationSizes = { 70, 85, 100, 120, 140 };
         private static readonly int[] NotificationTimes = { 2, 4, 6, 8, 10 };
+        private static readonly float[] TagHeights = { 0.4f, 0.5f, 0.6f, 0.75f, 0.9f };
 
         private readonly ConfigEntry<string> _theme;
         private readonly ConfigEntry<string> _font;
@@ -32,6 +39,7 @@ namespace Lupinechecker
         private readonly ConfigEntry<int> _notificationSeconds;
         private readonly ConfigEntry<int> _notificationSize;
         private readonly ConfigEntry<ControllerButton> _menuButton;
+        private readonly ConfigEntry<MenuHand> _menuHand;
         private readonly ConfigEntry<float> _tagHeight;
         private readonly ConfigEntry<float> _pointerAngle;
         private readonly ConfigEntry<float> _fpsInterval;
@@ -40,6 +48,9 @@ namespace Lupinechecker
         public Settings(ConfigFile config)
         {
             config.SaveOnConfigSet = true;
+            Effects = new EffectSettings(config);
+            Tags = new TagSettings(config);
+            NotificationCard = new CardSettings(config, "Notifications");
 
             _showTags = config.Bind("Display", "ShowTags", true, "Show name tags above players.");
             _notifications = config.Bind("Display", "Notifications", true, "Show a message when a modder or cheater is found.");
@@ -58,9 +69,10 @@ namespace Lupinechecker
             _textSize = config.Bind("Display", "MenuTextSizePercent", 100,
                 new ConfigDescription("Menu text size. Text still shrinks where it would not fit.", new AcceptableValueRange<int>(50, 200)));
             _menuButton = config.Bind("Display", "MenuButton", ControllerButton.Y,
-                "Controller button that opens and closes the menu. X and Y are on the left controller, A and B on the right.");
+                "Controller button that opens and closes the menu. X and Y are on the left controller, A and B on the right. With the menu on the right hand, Y becomes B and X becomes A.");
+            _menuHand = config.Bind("Display", "MenuHand", MenuHand.Left, "Hand that holds the menu. The other hand presses and points.");
             _pointerAngle = config.Bind("Display", "PointerAngle", 45f,
-                "How far the pointer tilts down from the right hand, in degrees. Change it if the beam does not go where you point.");
+                "How far the pointer tilts down from the hand, in degrees. Change it if the beam does not go where you point.");
             _fpsInterval = config.Bind("Detection", "FpsCheckInterval", 0.1f,
                 new ConfigDescription("Seconds between FPS checks.", new AcceptableValueRange<float>(0.05f, 2f)));
             _modInterval = config.Bind("Detection", "ModCheckInterval", 0.5f,
@@ -85,7 +97,26 @@ namespace Lupinechecker
         }
 
         public FpsSettings Fps { get; } = new FpsSettings();
-        public ControllerButton MenuButton => _menuButton.Value;
+        public EffectSettings Effects { get; }
+        public TagSettings Tags { get; }
+        public CardSettings NotificationCard { get; }
+
+        public ControllerButton MenuButton
+        {
+            get
+            {
+                if (!MenuOnRightHand)
+                    return _menuButton.Value;
+
+                switch (_menuButton.Value)
+                {
+                    case ControllerButton.Y: return ControllerButton.B;
+                    case ControllerButton.X: return ControllerButton.A;
+                    default: return _menuButton.Value;
+                }
+            }
+        }
+
         public float TagHeight => _tagHeight.Value;
         public float PointerAngle => _pointerAngle.Value;
         public float FpsInterval => _fpsInterval.Value;
@@ -93,6 +124,12 @@ namespace Lupinechecker
         public int MenuSize => _menuSize.Value;
         public int TextSize => _textSize.Value;
         public string Font => _font.Value;
+
+        public bool MenuOnRightHand
+        {
+            get => _menuHand.Value == MenuHand.Right;
+            set => _menuHand.Value = value ? MenuHand.Right : MenuHand.Left;
+        }
 
         public bool ShowTags
         {
@@ -133,6 +170,12 @@ namespace Lupinechecker
             set => _theme.Value = value.Name;
         }
 
+        public void NextTagHeight()
+        {
+            int next = Array.FindIndex(TagHeights, height => height > _tagHeight.Value + 0.01f);
+            _tagHeight.Value = TagHeights[Math.Max(next, 0)];
+        }
+
         public void NextMenuSize() => _menuSize.Value = Next(MenuSizes, _menuSize.Value);
 
         public void NextTextSize() => _textSize.Value = Next(TextSizes, _textSize.Value);
@@ -147,7 +190,7 @@ namespace Lupinechecker
             _font.Value = MenuFonts.Names[(index + 1) % MenuFonts.Names.Length];
         }
 
-        private static int Next(int[] sizes, int current)
+        internal static int Next(int[] sizes, int current)
         {
             foreach (int size in sizes)
             {

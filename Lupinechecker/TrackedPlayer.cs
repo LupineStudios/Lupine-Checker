@@ -100,7 +100,7 @@ namespace Lupinechecker
             return verdict;
         }
 
-        public void UpdateTag(bool show, Transform? viewer, float height, string fontName)
+        public void UpdateTag(bool show, Transform? viewer, float height, string fontName, TagSettings settings, CardStyle style)
         {
             if (!show || viewer == null || Rig == null || !Rig.gameObject.activeInHierarchy || Rig.headMesh == null)
             {
@@ -117,8 +117,8 @@ namespace Lupinechecker
 
             Verdict verdict = Report.Verdict;
             _tag.SetContent(Name, Rig.playerColor, Fps,
-                verdict == Verdict.NothingFound ? (Color?)null : VerdictStyle.IconColor(verdict), MarkedAsCheater);
-            _tag.Place(Rig.headMesh.transform.position + Vector3.up * (height * Rig.scaleFactor), viewer.position, Rig.scaleFactor);
+                verdict == Verdict.NothingFound ? (Color?)null : VerdictStyle.IconColor(verdict), MarkedAsCheater, settings, style);
+            _tag.Place(Rig.headMesh.transform.position, height, viewer.position, Rig.scaleFactor, settings);
         }
 
         public void Dispose()
